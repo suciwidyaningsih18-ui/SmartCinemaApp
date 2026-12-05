@@ -1,6 +1,10 @@
 package smartcinemaapp;
 
-public abstract class Tiket {
+import java.io.Serializable;
+
+public abstract class Tiket implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String namaPemesan;
     private String judulFilm;
     private double hargaDasar;

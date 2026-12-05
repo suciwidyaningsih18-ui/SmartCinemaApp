@@ -1,5 +1,6 @@
 package smartcinemaapp;
 
+import java.io.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.InputMismatchException;
@@ -30,6 +31,7 @@ public class MainCinema {
         item.tampilkanInfo();
         item.cetakStrukSpesifik();
     }
+
     public static void prosesTransaksiAsosiasi(String namaMember, Tiket tiketPilihan) {
         System.out.println("\n===== STRUK TRANSAKSI ASOSIASI =====");
         System.out.println("Member Peminjam/Pembeli : " + namaMember);
@@ -39,13 +41,82 @@ public class MainCinema {
         System.out.println("=====================================");
     }
 
+    // ===================== MODUL 11: FILE I/O =====================
+
+    // File I/O Write (FileWriter, mode append)
+    public static void catatLog(String teks) {
+        try {
+            FileWriter pipaTulis = new FileWriter("log_transaksi.txt", true);
+            pipaTulis.write(teks + "\n");
+            pipaTulis.close();
+        } catch (IOException e) {
+            System.out.println("Terjadi kesalahan: " + e.getMessage());
+        }
+    }
+
+    // File I/O Read (File + Scanner)
+    public static void bacaLogTransaksi() {
+        try {
+            File fileYangDibaca = new File("log_transaksi.txt");
+            Scanner mesinBaca = new Scanner(fileYangDibaca);
+            while (mesinBaca.hasNextLine()) {
+                System.out.println(mesinBaca.nextLine());
+            }
+            mesinBaca.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("Gagal: File log tidak ditemukan!");
+        }
+    }
+
+    // Serialization
+    public static void simpanDataKeFile(ArrayList<Tiket> daftarTiket, HashMap<String, String> dataAnggota) {
+        try {
+            FileOutputStream fileKeluar = new FileOutputStream("data_cinema.dat");
+            ObjectOutputStream mesinPembeku = new ObjectOutputStream(fileKeluar);
+            mesinPembeku.writeObject(daftarTiket);
+            mesinPembeku.writeObject(dataAnggota);
+            mesinPembeku.close();
+            System.out.println(">> Data berhasil disimpan ke data_cinema.dat");
+        } catch (IOException e) {
+            System.out.println(">> Gagal menyimpan data: " + e.getMessage());
+        }
+    }
+
+    // Deserialization
+    @SuppressWarnings("unchecked")
+    public static void muatDataDariFile(ArrayList<Tiket> daftarTiket, HashMap<String, String> dataAnggota) {
+        try {
+            FileInputStream fileMasuk = new FileInputStream("data_cinema.dat");
+            ObjectInputStream mesinPembangkit = new ObjectInputStream(fileMasuk);
+            ArrayList<Tiket> tiketDimuat = (ArrayList<Tiket>) mesinPembangkit.readObject();
+            HashMap<String, String> anggotaDimuat = (HashMap<String, String>) mesinPembangkit.readObject();
+            mesinPembangkit.close();
+
+            daftarTiket.clear();
+            dataAnggota.clear();
+            daftarTiket.addAll(tiketDimuat);
+            dataAnggota.putAll(anggotaDimuat);
+            Tiket.totalTiketDibuat = daftarTiket.size();
+            System.out.println(">> Data berhasil dimuat dari data_cinema.dat");
+        } catch (FileNotFoundException e) {
+            System.out.println(">> File data belum ada, mulai dengan data kosong.");
+        } catch (Exception e) {
+            System.out.println(">> Gagal memuat data: " + e.getMessage());
+        }
+    }
+
+    // ==============================================================
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         studioUtama.infoStudio();
 
         ArrayList<Tiket> daftarTiket = new ArrayList<>();
-        
+
         HashMap<String, String> dataAnggota = new HashMap<>();
+
+        // Modul 11: muat data otomatis saat program dijalankan
+        muatDataDariFile(daftarTiket, dataAnggota);
 
         boolean running = true;
 
@@ -64,8 +135,11 @@ public class MainCinema {
                 System.out.println("6. Simulasi Cetak Tiket ");
                 System.out.println("7. Manajemen Anggota Member");
                 System.out.println("8. Proses Transaksi ");
-                System.out.println("9. Keluar");
-                System.out.print("Pilih menu (1-9): ");
+                System.out.println("9. Simpan Data (Serialization)");
+                System.out.println("10. Muat Data (Deserialization)");
+                System.out.println("11. Lihat Log Transaksi");
+                System.out.println("12. Keluar");
+                System.out.print("Pilih menu (1-12): ");
 
                 int pilihan = scanner.nextInt();
                 scanner.nextLine();
@@ -84,6 +158,7 @@ public class MainCinema {
 
                         daftarTiket.add(new TiketReguler(namaR, filmR, hargaR, kursi));
                         System.out.println(">> Tiket Reguler Berhasil Dipesan! (Total: " + daftarTiket.size() + ")");
+                        catatLog("Pesan Tiket Reguler - " + namaR + " - " + filmR);
                         break;
 
                     case 2:
@@ -99,6 +174,7 @@ public class MainCinema {
 
                         daftarTiket.add(new TiketVIP(namaV, filmV, hargaV, snack));
                         System.out.println(">> Tiket VIP Berhasil Dipesan! (Total: " + daftarTiket.size() + ")");
+                        catatLog("Pesan Tiket VIP - " + namaV + " - " + filmV);
                         break;
 
                     case 3:
@@ -114,6 +190,7 @@ public class MainCinema {
 
                         daftarTiket.add(new TiketIMAX(namaI, filmI, hargaI, kacamata));
                         System.out.println(">> Tiket IMAX Berhasil Dipesan! (Total: " + daftarTiket.size() + ")");
+                        catatLog("Pesan Tiket IMAX - " + namaI + " - " + filmI);
                         break;
 
                     case 4:
@@ -210,7 +287,7 @@ public class MainCinema {
                             if (dataAnggota.containsKey(idAsosiasi)) {
                                 String namaM = dataAnggota.get(idAsosiasi);
                                 System.out.println("-> Member terdeteksi: " + namaM);
-                                
+
                                 System.out.println("Pilih nomor tiket dari daftar berikut:");
                                 for (int i = 0; i < daftarTiket.size(); i++) {
                                     System.out.print((i + 1) + ". ");
@@ -221,8 +298,9 @@ public class MainCinema {
                                 scanner.nextLine();
 
                                 if (idxTiket >= 0 && idxTiket < daftarTiket.size()) {
-                               
+
                                     prosesTransaksiAsosiasi(namaM, daftarTiket.get(idxTiket));
+                                    catatLog("Transaksi - " + namaM + " - " + daftarTiket.get(idxTiket).getJudulFilm());
                                 } else {
                                     System.out.println(">> Nomor tiket tidak valid.");
                                 }
@@ -233,6 +311,22 @@ public class MainCinema {
                         break;
 
                     case 9:
+                        simpanDataKeFile(daftarTiket, dataAnggota);
+                        catatLog("Data disimpan ke file");
+                        break;
+
+                    case 10:
+                        muatDataDariFile(daftarTiket, dataAnggota);
+                        catatLog("Data dimuat dari file");
+                        break;
+
+                    case 11:
+                        System.out.println("\n--- ISI LOG TRANSAKSI ---");
+                        bacaLogTransaksi();
+                        break;
+
+                    case 12:
+                        simpanDataKeFile(daftarTiket, dataAnggota);
                         running = false;
                         System.out.println("\nTerima kasih telah menggunakan Smart Cinema System!");
                         break;
