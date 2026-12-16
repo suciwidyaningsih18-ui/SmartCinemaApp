@@ -1,3 +1,17 @@
 Pesan Tiket Reguler - andi - dune
 Pesan Tiket VIP - budi - oppenheimer
 Pesan Tiket IMAX - citra - avatar
+Petugas login ke dashboard GUI
+Data disimpan dari GUI
+Petugas login ke dashboard GUI
+Data disimpan dari GUI
+Pesan Tiket IMAX (GUI) - suci - ibu
+Data disimpan dari GUI
+Data dimuat dari GUI
+Aplikasi GUI ditutup (data disimpan otomatis)
+Aplikasi GUI ditutup (data disimpan otomatis)
+Petugas login ke dashboard GUI
+Aplikasi GUI ditutup (data disimpan otomatis)
+Aplikasi GUI ditutup (data disimpan otomatis)
+Petugas login ke dashboard GUI
+Aplikasi GUI ditutup (data disimpan otomatis)

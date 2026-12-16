@@ -36,7 +36,13 @@ public abstract class Tiket implements Serializable {
     public void tampilkanInfo() {
         System.out.printf("Pemesan: %-12s | Film: %-15s | Harga Dasar: Rp%.2f\n", namaPemesan, judulFilm, hargaDasar);
     }
-    
+        //MODUL 13: 
+    public String getInfoTeks() {
+        String jenis = getClass().getSimpleName().replace("Tiket", "").toUpperCase();
+        return String.format("[%s] %s | Film: %s | Total: Rp%,.0f",
+                jenis, namaPemesan, judulFilm, hitungTotalHarga());
+    }
+     
     public abstract double hitungTotalHarga();
     public abstract void cetakStrukSpesifik();
 }
