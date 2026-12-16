@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="smartcinemaapp.DashboardController" prefWidth="1000" prefHeight="660">
+
+    <fx:define>
+        <ToggleGroup fx:id="tgJenis"/>
+    </fx:define>
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #1f3a5f;">
+            <padding><Insets top="10" right="12" bottom="10" left="12"/></padding>
+            <Label text="SMART CINEMA" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Petugas: admin" style="-fx-text-fill: white;"/>
+            <Button text="Logout" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+
+               
+                <Tab text="Tiket">
+                    <content>
+                        <HBox spacing="12">
+                            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+                            <!-- Kiri: form input -->
+                            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="390" minWidth="390">
+                                <content>
+                                    <VBox spacing="4">
+                                        <padding><Insets top="6" right="10" bottom="6" left="6"/></padding>
+                                        <Label text="FORM PEMESANAN TIKET" style="-fx-font-weight: bold;"/>
+
+                                        <Label text="Jenis tiket:"/>
+                                        <HBox spacing="14">
+                                            <RadioButton fx:id="rbReguler" text="Reguler" toggleGroup="$tgJenis" selected="true"/>
+                                            <RadioButton fx:id="rbVip" text="VIP" toggleGroup="$tgJenis"/>
+                                            <RadioButton fx:id="rbImax" text="IMAX" toggleGroup="$tgJenis"/>
+                                        </HBox>
+
+                                        <Label text="Nama pemesan:"/>
+                                        <TextField fx:id="tfNama" promptText="Contoh: Eko Prasetyo"/>
+                                        <Label fx:id="lblErrNama" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                                        <Label text="Judul film:"/>
+                                        <TextField fx:id="tfFilm" promptText="Contoh: Barbie"/>
+                                        <Label fx:id="lblErrFilm" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                                        <Label text="Harga dasar (angka saja):"/>
+                                        <TextField fx:id="tfHarga" promptText="Contoh: 65000 (tekan Enter untuk simpan)"
+                                                   onKeyPressed="#handleEnterHarga"/>
+                                        <Label fx:id="lblErrHarga" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                                        <Label text="Detail tiket:"/>
+                                        <TextField fx:id="tfDetail"/>
+                                        <Label fx:id="lblErrDetail" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                                        <Label text="Tanggal dan jam tayang:"/>
+                                        <HBox spacing="8">
+                                            <DatePicker fx:id="dpTanggal" promptText="Pilih tanggal"/>
+                                            <ComboBox fx:id="cbJam" prefWidth="100"/>
+                                        </HBox>
+                                        <Label fx:id="lblErrTanggal" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                                        <Label text="Catatan (opsional):"/>
+                                        <TextArea fx:id="taCatatan" prefRowCount="2" wrapText="true"/>
+
+                                        <CheckBox fx:id="chkSetuju" text="Saya menyetujui syarat dan ketentuan"/>
+                                        <Label fx:id="lblErrSetuju" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                                        <HBox spacing="8">
+                                            <Button fx:id="btnTambah" text="Tambah Tiket" onAction="#handleOperasi"/>
+                                            <Button fx:id="btnReset" text="Reset Form" onAction="#handleOperasi"/>
+                                        </HBox>
+                                    </VBox>
+                                </content>
+                            </ScrollPane>
+
+                            <!-- Kanan: aksi, daftar, dan output -->
+                            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                                <FlowPane hgap="6" vgap="6">
+                                    <Button text="Tampilkan Semua" onAction="#handleTampilkanSemua"/>
+                                    <Button text="Cari Tiket" onAction="#handleCariTiket"/>
+                                    <Button text="Simulasi Cetak" onAction="#handleSimulasiCetak"/>
+                                    <Button text="Promo Diskon" onAction="#handlePromoDiskon"/>
+                                    <Button text="Ubah Nama" onAction="#handleUbahNama"/>
+                                    <Button text="Hapus Tiket" onAction="#handleHapusTiket"/>
+                                </FlowPane>
+                                <Label text="Daftar tiket (double-click untuk detail):" style="-fx-font-weight: bold;"/>
+                                <ListView fx:id="lvTiket" prefHeight="200" onMouseClicked="#handleKlikDaftar"/>
+                                <Label text="Output:" style="-fx-font-weight: bold;"/>
+                                <TextArea fx:id="taOutput" editable="false" VBox.vgrow="ALWAYS"
+                                          style="-fx-font-family: 'Consolas', monospace;"/>
+                            </VBox>
+                        </HBox>
+                    </content>
+                </Tab>
+
+                <Tab text="Anggota">
+                    <content>
+                        <VBox spacing="6">
+                            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                            <Label text="Tambah Anggota Member" style="-fx-font-weight: bold;"/>
+                            <Label text="NPM / ID (tepat 10 digit angka):"/>
+                            <TextField fx:id="tfNpm" promptText="Contoh: 2517053007" maxWidth="320"
+                                       onKeyReleased="#handleKetikNpm"/>
+                            <Label fx:id="lblErrNpm" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+                            <Label text="Nama lengkap:"/>
+                            <TextField fx:id="tfNamaAnggota" promptText="Contoh: Suci" maxWidth="320"/>
+                            <Label fx:id="lblErrNamaAnggota" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+                            <HBox spacing="8">
+                                <Button text="Tambah Anggota" onAction="#handleTambahAnggota"/>
+                                <Button text="Hapus Anggota Terpilih" onAction="#handleHapusAnggota"/>
+                            </HBox>
+                            <Label text="Daftar anggota:" style="-fx-font-weight: bold;"/>
+                            <ListView fx:id="lvAnggota" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </content>
+                </Tab>
+
+               
+                <Tab text="Transaksi dan Log">
+                    <content>
+                        <VBox spacing="6">
+                            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                            <Label text="Proses Transaksi Member" style="-fx-font-weight: bold;"/>
+                            <Label text="Pilih member:"/>
+                            <ComboBox fx:id="cbMember" promptText="Pilih anggota" prefWidth="420"/>
+                            <Label text="Pilih tiket:"/>
+                            <ComboBox fx:id="cbTiket" promptText="Pilih tiket" prefWidth="760"/>
+                            <HBox spacing="8">
+                                <Button text="Proses Transaksi" onAction="#handleProsesTransaksi"/>
+                                <Button text="Muat Log" onAction="#handleMuatLog"/>
+                            </HBox>
+                            <Label text="Struk dan isi log:" style="-fx-font-weight: bold;"/>
+                            <TextArea fx:id="taLog" editable="false" VBox.vgrow="ALWAYS"
+                                      style="-fx-font-family: 'Consolas', monospace;"/>
+                        </VBox>
+                    </content>
+                </Tab>
+
+            </tabs>
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="8" style="-fx-background-color: #dfe5ee;">
+            <padding><Insets top="6" right="12" bottom="6" left="12"/></padding>
+            <Label fx:id="lblStatus" text="Siap."/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Simpan Data" onAction="#handleSimpan"/>
+            <Button text="Muat Data" onAction="#handleMuat"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
