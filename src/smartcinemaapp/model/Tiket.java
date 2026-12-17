@@ -1,8 +1,12 @@
-package smartcinemaapp;
+package smartcinemaapp.model;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 
+/**
+ * Entitas dasar tiket bioskop. Murni data dan aturan objek (tanpa JavaFX).
+ * Wajib Serializable agar dapat disimpan ke data_cinema.dat.
+ */
 public abstract class Tiket implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -10,19 +14,25 @@ public abstract class Tiket implements Serializable {
     private String judulFilm;
     private double hargaDasar;
 
-    // MODUL 14:
+    // Atribut Modul 14 (bernilai null jika data berasal dari file lama)
     private LocalDate tanggalTayang;
     private String jamTayang;
     private String catatan;
 
     public static int totalTiketDibuat = 0;
 
-    public Tiket(String namaPemesan, String judulFilm, double hargaDasar) throws Exception {
-        if (hargaDasar <= 0) {
-            throw new Exception("Harga dasar tidak boleh nol atau negatif!");
-        }
-        this.namaPemesan = namaPemesan;
-        this.judulFilm = judulFilm;
+    /**
+     * @param namaPemesan nama pemesan (3-30 huruf)
+     * @param judulFilm   judul film (tidak kosong)
+     * @param hargaDasar  harga dasar dalam rentang yang diizinkan
+     * @throws IllegalArgumentException jika salah satu aturan validasi dilanggar
+     */
+    public Tiket(String namaPemesan, String judulFilm, double hargaDasar) {
+        Validasi.validasiNama(namaPemesan);
+        Validasi.validasiJudul(judulFilm);
+        Validasi.validasiHarga(hargaDasar);
+        this.namaPemesan = namaPemesan.trim();
+        this.judulFilm = judulFilm.trim();
         this.hargaDasar = hargaDasar;
         totalTiketDibuat++;
     }
@@ -31,11 +41,25 @@ public abstract class Tiket implements Serializable {
     public String getJudulFilm() { return judulFilm; }
     public double getHargaDasar() { return hargaDasar; }
 
-    // MODUL 14
-    public void setNamaPemesan(String namaPemesan) { this.namaPemesan = namaPemesan; }
+    /**
+     * @param namaPemesan nama baru
+     * @throws IllegalArgumentException jika nama tidak valid
+     */
+    public void setNamaPemesan(String namaPemesan) {
+        Validasi.validasiNama(namaPemesan);
+        this.namaPemesan = namaPemesan.trim();
+    }
 
     public LocalDate getTanggalTayang() { return tanggalTayang; }
-    public void setTanggalTayang(LocalDate tanggalTayang) { this.tanggalTayang = tanggalTayang; }
+
+    /**
+     * @param tanggalTayang tanggal tayang (tidak boleh null atau lampau)
+     * @throws IllegalArgumentException jika tanggal tidak valid
+     */
+    public void setTanggalTayang(LocalDate tanggalTayang) {
+        Validasi.validasiTanggalTayang(tanggalTayang);
+        this.tanggalTayang = tanggalTayang;
+    }
 
     public String getJamTayang() { return jamTayang; }
     public void setJamTayang(String jamTayang) { this.jamTayang = jamTayang; }
@@ -48,7 +72,9 @@ public abstract class Tiket implements Serializable {
                 namaPemesan, judulFilm, hargaDasar);
     }
 
-    // MODUL 13/14
+    /**
+     * @return ringkasan tiket dalam bentuk String, aman jika tanggal/jam/catatan kosong
+     */
     public String getInfoTeks() {
         String jenis = getClass().getSimpleName().replace("Tiket", "").toUpperCase();
         String teks = String.format("[%s] %s | Film: %s | Total: Rp%,.0f",

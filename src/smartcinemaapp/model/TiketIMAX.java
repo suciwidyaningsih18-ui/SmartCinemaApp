@@ -1,4 +1,6 @@
-package smartcinemaapp;
+package smartcinemaapp.model;
+
+import smartcinemaapp.model.Tiket;
 
 public class TiketIMAX extends Tiket implements DapatDiskon, DapatCashback {
     private String tipeStudio;

@@ -1,4 +1,6 @@
-package smartcinemaapp;
+package smartcinemaapp.model;
+
+import smartcinemaapp.model.Tiket;
 
 public class TiketReguler extends Tiket {
     private String nomorKursi;

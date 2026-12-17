@@ -1,4 +1,6 @@
-package smartcinemaapp;
+package smartcinemaapp.model;
+
+import smartcinemaapp.model.Tiket;
 
 public class TiketVIP extends Tiket implements DapatDiskon {
     private String fasilitasSnack;

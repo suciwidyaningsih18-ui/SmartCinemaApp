@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="smartcinemaapp.DashboardController" prefWidth="1000" prefHeight="660">
+            fx:controller="smartcinemaapp.controller.DashboardController" prefWidth="1000" prefHeight="660">
 
     <fx:define>
         <ToggleGroup fx:id="tgJenis"/>
@@ -103,6 +103,7 @@
                     </content>
                 </Tab>
 
+               
                 <Tab text="Anggota">
                     <content>
                         <VBox spacing="6">
@@ -155,7 +156,7 @@
             <padding><Insets top="6" right="12" bottom="6" left="12"/></padding>
             <Label fx:id="lblStatus" text="Siap."/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button text="Simpan Data" onAction="#handleSimpan"/>
+            <Button text="Simpan Data (Ctrl+S)" onAction="#handleSimpan"/>
             <Button text="Muat Data" onAction="#handleMuat"/>
         </HBox>
     </bottom>

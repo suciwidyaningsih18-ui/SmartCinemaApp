@@ -1,4 +1,4 @@
-package smartcinemaapp;
+package smartcinemaapp.model;
 
 public class RuangStudio {
     private String namaStudio;
